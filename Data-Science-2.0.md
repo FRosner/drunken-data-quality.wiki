@@ -16,6 +16,7 @@ The modern research community developed techniques to address these requirements
 
 **Low Level**
 
+- A/B testing
 - ?
 
 #### Reproducibility
@@ -66,3 +67,18 @@ There are also others like extensibility, maintainability, etc. but we will not 
 - Dependency management
 - Namespaces
 - Version control
+
+## Data Science 2.0
+
+Data ≈ Code (data is as important as code)
+
+### Correctness
+
+- "Type" sanity checks (feeding data into a model that assumes a specific distribution should enforce a test / trigger a warning from the "compiler")
+- Automated data quality checks (documents the expected behaviour of a transformation and makes sure that the transformation still works after changing the version of the data)
+
+### Reproducibility
+
+- Versioning of data
+- Immutability of data
+- Namespaces of data

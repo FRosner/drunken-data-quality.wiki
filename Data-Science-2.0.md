@@ -34,7 +34,7 @@ How do we address the low level requirements?
 
 There are two important requirements of (software) engineering:
 
-- Correctness (of the product functionality)
+- Correctness (of the program)
 - Reproducibility (of the build process)
 
 There are also others like extensibility, maintainability, etc. but we will not address them here. What do good software engineers do to address these requirements?
@@ -43,12 +43,26 @@ There are also others like extensibility, maintainability, etc. but we will not 
 
 **High Level**
 
-- Quality Assurance
-- Beta Testing
-- Customer Feedback (Bugreports etc.)
+- Quality assurance
+- Beta testing
+- User feedback (bug reports etc.)
 
 **Low Level**
 
-- 
+- Type checking
+- Automated testing (unit tests, integration tests, etc.)
+- Functional programming (immutability, side-effect free functions, etc.)
 
 #### Reproducibility
+
+**High Level**
+
+- Release management and version control
+
+**Low Level**
+
+- Continuous integration
+- Build definitions
+- Dependency management
+- Namespaces
+- Version control

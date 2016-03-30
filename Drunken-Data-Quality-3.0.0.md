@@ -1,4 +1,4 @@
-## Reporters and the Runner
+## Running and Reporting
 
 In order to report one or multiple check results to one or multiple reporters, use the `Runner` object. The runner will then execute all checks, report the results to all reporters, and return all results in a programmatic way so you can use it for other purposes (e.g. unit testing).
 

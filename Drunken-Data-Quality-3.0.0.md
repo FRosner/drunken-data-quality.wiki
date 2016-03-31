@@ -29,7 +29,7 @@ Check(
 
 ## Constraints
 
-A check offers multiple constraints to verify. You can add them by executing the respective methods which return a new check object.
+A check offers multiple constraints to verify. You can add them using a fluent interface.
 
 #### Foreign Key Constraint
 

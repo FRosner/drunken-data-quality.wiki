@@ -30,7 +30,7 @@ MarkdownReporter(stream: PrintStream)
 
 ### Log4j Reporter
 
-The log4j reporter is more sophisticated. It serializes all available information about the check, the constraints and the results into a JSON string and logs it to the specified logger using the specified level. If you want to collect, parse, evaluate and visualize the results, the ELK stack might be a good fit. Please refer to the [reporting showcase](https://github.com/FRosner/drunken-data-quality/wiki/Reporting-Showcase) for an example setup.
+The log4j reporter is more sophisticated. It serializes all available information about the check, the constraints and the results into a JSON string and logs it to the specified logger using the specified level.
 
 ```scala
 Log4jReporter(
@@ -38,4 +38,7 @@ Log4jReporter(
   logLevel: Level = org.apache.log4j.Level.INFO
 )
 ```
+
+If you want to collect, parse, evaluate and visualize the results, the ELK stack might be a good fit. Please refer to the [reporting showcase](https://github.com/FRosner/drunken-data-quality/wiki/Reporting-Showcase) for an example setup.
+
 

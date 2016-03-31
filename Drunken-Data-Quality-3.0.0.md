@@ -1,6 +1,8 @@
 # Drunken Data Quality (DDQ)
 
-The core concepts in DDQ are checks, constraints, reporters and the runner. A check contains a set of constraints for one data frame. Each constraint checks a specific property related to data quality on this data frame. By passing a set of checks to a runner, it executes them and hands them over to a set of reporters.
+The core concepts in DDQ are *checks*, *constraints*, *reporters* and the *runner*. 
+
+A check contains a set of constraints for one data frame. Each constraint checks a specific property related to data quality on this data frame. By passing a set of checks to a runner, it executes them and hands them over to a set of reporters.
 
 ## Checks
 

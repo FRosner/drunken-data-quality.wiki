@@ -31,7 +31,9 @@ Check(
 
 A check offers multiple constraints to verify. You can add them using a fluent interface.
 
-#### Foreign Key Constraint
+#### Foreign Key
+
+Check whether the columns with the given names define a foreign key to the specified reference table. Note that a foreign key needs to be a unique key in the reference table, which will also be checked.
 
 ##### Signature
 
@@ -43,6 +45,22 @@ def hasForeignKey(referenceTable: DataFrame, keyMap: (String, String), keyMaps: 
 
 ```scala
 Check(contracts).hasForeignKey(customers, "customerId" -> "id")
+```
+
+#### Joinability
+
+Check whether a join between this table and the given reference table returns any results. It will also output a percentage of matching keys between the base and the reference table.
+
+##### Signature
+
+```scala
+def isJoinableWith(referenceTable: DataFrame, keyMap: (String, String), keyMaps: (String, String)*): Check
+```
+
+##### Example
+
+```scala
+Check(contracts).isJoinableWith(customers, "customerId" -> "id")
 ```
 
 def hasFunctionalDependency(determinantSet: Seq[String], dependentSet: Seq[String]): Check
@@ -59,8 +77,6 @@ def isConvertibleTo(columnName: String, targetType: DataType): Check
 Check whether the column with the given name can be converted to the given type.
 def isFormattedAsDate(columnName: String, dateFormat: SimpleDateFormat): Check
 Check whether the column with the given name can be converted to a date using the specified date format.
-def isJoinableWith(referenceTable: DataFrame, keyMap: (String, String), keyMaps: (String, String)*): Check
-Check whether a join between this table and the given reference table returns any results.
 def isMatchingRegex(columnName: String, regex: String): Check
 Check whether the column with the given name is always matching the specified regular expression.
 def isNeverNull(columnName: String): Check

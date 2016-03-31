@@ -31,6 +31,8 @@ Check(
 
 A check offers multiple constraints to verify. You can add them using a fluent interface.
 
+### Relationship Constraints
+
 #### Foreign Key
 
 Check whether the columns with the given names define a foreign key to the specified reference table. Note that a foreign key needs to be a unique key in the reference table, which will also be checked.

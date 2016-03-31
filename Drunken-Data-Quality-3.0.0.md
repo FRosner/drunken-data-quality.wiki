@@ -2,7 +2,7 @@
 
 The core concepts in DDQ are checks, constraints, reporters and the runner. A check contains a set of constraints for one data frame. Each constraint checks a specific property related to data quality on this data frame. By passing a set of checks to a runner, it executes them and hands them over to a set of reporters.
 
-## Checks and Constraints
+## Checks
 
 To create a check, it is sufficient to specify the data frame you would like to work with.
 
@@ -24,6 +24,8 @@ Check(
   id: String = UUID.randomUUID.toString
 )
 ```
+
+## Constraints
 
 A check offers multiple constraints to verify. You can add them by executing the respective methods which return a new check object.
 

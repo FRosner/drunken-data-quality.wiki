@@ -33,8 +33,6 @@ A check offers multiple constraints to verify. You can add them using a fluent i
 
 #### Foreign Key Constraint
 
-Check whether the columns with the given names define a foreign key to the specified reference table.
-
 ##### Signature
 
 ```scala

@@ -14,6 +14,7 @@ There are more options available for advanced users:
 
 - You can specify a display name, which will be used instead of the default string representation in reports. 
 - Also you can select a cache method (default is `MEMORY_ONLY`). Caching the data frame makes sense if you execute a lot of different checks on it and it is not cached already. If you don't want to cache, pass `None`. 
+- If required, you can specify a set of constraints upfront, if you don't want to add them using the fluent interface.
 - Also it is possible to pick an ID instead of a randomly generated one. The ID is used in sophisticated reporters to identify a check. Don't change it if you don't need to.
 
 ```scala
@@ -21,6 +22,7 @@ Check(
   dataFrame: DataFrame,
   displayName: Option[String] = Option.empty,
   cacheMethod: Option[StorageLevel] = Check.defaultCacheMethod,
+  constraints: Seq[Constraint] = Seq.empty,
   id: String = UUID.randomUUID.toString
 )
 ```

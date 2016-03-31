@@ -1,4 +1,57 @@
+# Drunken Data Quality (DDQ)
+
+The core concepts in DDQ are checks, constraints, reporters and the runner. A check contains a set of constraints for one data frame. Each constraint checks a specific property related to data quality on this data frame. By passing a set of checks to a runner, it executes them and hands them over to a set of reporters.
+
 ## Checks and Constraints
+
+To create a check, it is sufficient to specify the data frame you would like to work with.
+
+```scala
+Check(dataFrame: DataFrame)
+```
+
+There are more options available for advanced users. You can specify a display name, which will be used instead of the default string representation in reports. Also you can select a cache method (default is `MEMORY_ONLY`). Caching the data frame makes sense if you execute a lot of different checks on it and it is not cached already. If you don't want to cache, pass `None`. Also it is possible to pick an id instead of a randomly generated one. The ID is used in sophisticated reporters to identify a check. Don't change it if you don't need to.
+
+```
+Check(
+  dataFrame: DataFrame,
+  displayName: Option[String] = Option.empty,
+  cacheMethod: Option[StorageLevel] = Check.defaultCacheMethod,
+  id: String = UUID.randomUUID.toString
+)
+```
+
+def hasForeignKey(referenceTable: DataFrame, keyMap: (String, String), keyMaps: (String, String)*): Check
+Check whether the columns with the given names define a foreign key to the specified reference table.
+def hasFunctionalDependency(determinantSet: Seq[String], dependentSet: Seq[String]): Check
+Check whether the columns in the dependent set have a functional dependency on determinant set.
+def hasNumRows(expected: (Column) ⇒ Column): Check
+Check whether the table has exactly the given number of rows.
+def hasUniqueKey(columnName: String, columnNames: String*): Check
+Check whether the given columns are a unique key for this table.
+def isAlwaysNull(columnName: String): Check
+Check whether the column with the given name contains only null values.
+def isAnyOf(columnName: String, allowed: Set[Any]): Check
+Check whether the column with the given name is always any of the specified values.
+def isConvertibleTo(columnName: String, targetType: DataType): Check
+Check whether the column with the given name can be converted to the given type.
+def isFormattedAsDate(columnName: String, dateFormat: SimpleDateFormat): Check
+Check whether the column with the given name can be converted to a date using the specified date format.
+def isJoinableWith(referenceTable: DataFrame, keyMap: (String, String), keyMaps: (String, String)*): Check
+Check whether a join between this table and the given reference table returns any results.
+def isMatchingRegex(columnName: String, regex: String): Check
+Check whether the column with the given name is always matching the specified regular expression.
+def isNeverNull(columnName: String): Check
+Check whether the column with the given name contains no null values.
+def run(reporters: Reporter*): CheckResult
+Run check with all the previously specified constraints and report to every reporter passed as an argument
+def satisfies(conditional: (Column, Column)): Check
+Check whether the given conditional constraint is satisfied.
+def satisfies(constraint: Column): Check
+Check whether the given constraint is satisfied.
+def satisfies(constraint: String): Check
+Check whether the given constraint is satisfied.
+
 
 ## Running and Reporting
 

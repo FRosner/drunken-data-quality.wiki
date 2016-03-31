@@ -31,6 +31,42 @@ Check(
 
 A check offers multiple constraints to verify. You can add them using a fluent interface.
 
+### Column Constraints
+
+def satisfies(constraint: Column): Check
+Check whether the given constraint is satisfied.
+def satisfies(constraint: String): Check
+Check whether the given constraint is satisfied.
+
+def satisfies(conditional: (Column, Column)): Check
+Check whether the given conditional constraint is satisfied.
+
+def isAlwaysNull(columnName: String): Check
+Check whether the column with the given name contains only null values.
+
+def isNeverNull(columnName: String): Check
+Check whether the column with the given name contains no null values.
+
+def isAnyOf(columnName: String, allowed: Set[Any]): Check
+Check whether the column with the given name is always any of the specified values.
+
+def isConvertibleTo(columnName: String, targetType: DataType): Check
+Check whether the column with the given name can be converted to the given type.
+
+def isFormattedAsDate(columnName: String, dateFormat: SimpleDateFormat): Check
+Check whether the column with the given name can be converted to a date using the specified date format.
+
+def isMatchingRegex(columnName: String, regex: String): Check
+Check whether the column with the given name is always matching the specified regular expression.
+
+### Table Constraints
+
+def hasNumRows(expected: (Column) ⇒ Column): Check
+Check whether the table has exactly the given number of rows.
+
+def hasUniqueKey(columnName: String, columnNames: String*): Check
+Check whether the given columns are a unique key for this table.
+
 ### Relationship Constraints
 
 #### Foreign Key
@@ -81,33 +117,10 @@ def hasFunctionalDependency(determinantSet: Seq[String], dependentSet: Seq[Strin
 Check(records).hasFunctionalDependency(Seq("artist.id"), Seq("artist.name", "artist.country")
 ```
 
-def hasNumRows(expected: (Column) ⇒ Column): Check
-Check whether the table has exactly the given number of rows.
-def hasUniqueKey(columnName: String, columnNames: String*): Check
-Check whether the given columns are a unique key for this table.
-def isAlwaysNull(columnName: String): Check
-Check whether the column with the given name contains only null values.
-def isAnyOf(columnName: String, allowed: Set[Any]): Check
-Check whether the column with the given name is always any of the specified values.
-def isConvertibleTo(columnName: String, targetType: DataType): Check
-Check whether the column with the given name can be converted to the given type.
-def isFormattedAsDate(columnName: String, dateFormat: SimpleDateFormat): Check
-Check whether the column with the given name can be converted to a date using the specified date format.
-def isMatchingRegex(columnName: String, regex: String): Check
-Check whether the column with the given name is always matching the specified regular expression.
-def isNeverNull(columnName: String): Check
-Check whether the column with the given name contains no null values.
+## Running and Reporting
+
 def run(reporters: Reporter*): CheckResult
 Run check with all the previously specified constraints and report to every reporter passed as an argument
-def satisfies(conditional: (Column, Column)): Check
-Check whether the given conditional constraint is satisfied.
-def satisfies(constraint: Column): Check
-Check whether the given constraint is satisfied.
-def satisfies(constraint: String): Check
-Check whether the given constraint is satisfied.
-
-
-## Running and Reporting
 
 In order to report one or multiple check results to one or multiple reporters, use the `Runner` object. The runner will then execute all checks, report the results to all reporters, and return all results in a programmatic way so you can use it for other purposes (e.g. unit testing).
 

@@ -10,7 +10,11 @@ To create a check, it is sufficient to specify the data frame you would like to 
 Check(dataFrame: DataFrame)
 ```
 
-There are more options available for advanced users. You can specify a display name, which will be used instead of the default string representation in reports. Also you can select a cache method (default is `MEMORY_ONLY`). Caching the data frame makes sense if you execute a lot of different checks on it and it is not cached already. If you don't want to cache, pass `None`. Also it is possible to pick an ID instead of a randomly generated one. The ID is used in sophisticated reporters to identify a check. Don't change it if you don't need to.
+There are more options available for advanced users:
+
+- You can specify a display name, which will be used instead of the default string representation in reports. 
+- Also you can select a cache method (default is `MEMORY_ONLY`). Caching the data frame makes sense if you execute a lot of different checks on it and it is not cached already. If you don't want to cache, pass `None`. 
+- Also it is possible to pick an ID instead of a randomly generated one. The ID is used in sophisticated reporters to identify a check. Don't change it if you don't need to.
 
 ```scala
 Check(
@@ -21,8 +25,24 @@ Check(
 )
 ```
 
-def hasForeignKey(referenceTable: DataFrame, keyMap: (String, String), keyMaps: (String, String)*): Check
+A check offers multiple constraints to verify. You can add them by executing the respective methods which return a new check object.
+
+#### Foreign Key Constraint
+
 Check whether the columns with the given names define a foreign key to the specified reference table.
+
+##### Signature
+
+```scala
+def hasForeignKey(referenceTable: DataFrame, keyMap: (String, String), keyMaps: (String, String)*): Check
+```
+
+##### Example
+
+```scala
+Check(contracts).hasForeignKey(customers, "customerId" -> "id")
+```
+
 def hasFunctionalDependency(determinantSet: Seq[String], dependentSet: Seq[String]): Check
 Check whether the columns in the dependent set have a functional dependency on determinant set.
 def hasNumRows(expected: (Column) ⇒ Column): Check
@@ -93,5 +113,4 @@ Log4jReporter(
 ```
 
 If you want to collect, parse, evaluate and visualize the results, the ELK stack might be a good fit. Please refer to the [reporting showcase](https://github.com/FRosner/drunken-data-quality/wiki/Reporting-Showcase) for an example setup.
-
 

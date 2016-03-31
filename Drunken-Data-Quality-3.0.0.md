@@ -114,7 +114,7 @@ def hasFunctionalDependency(determinantSet: Seq[String], dependentSet: Seq[Strin
 ##### Example
 
 ```scala
-Check(records).hasFunctionalDependency(Seq("artist.id"), Seq("artist.name", "artist.country")
+Check(records).hasFunctionalDependency(Seq("artist.id"), Seq("artist.name", "artist.country"))
 ```
 
 ## Running and Reporting

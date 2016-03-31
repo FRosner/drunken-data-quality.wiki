@@ -63,8 +63,22 @@ def isJoinableWith(referenceTable: DataFrame, keyMap: (String, String), keyMaps:
 Check(contracts).isJoinableWith(customers, "customerId" -> "id")
 ```
 
+#### Functional Dependency
+
+Check whether the columns in the dependent set have a functional dependency on the determinant set. This can be used to check a "foreign key" relationship in a denormalized table.
+
+##### Signature
+
+```scala
 def hasFunctionalDependency(determinantSet: Seq[String], dependentSet: Seq[String]): Check
-Check whether the columns in the dependent set have a functional dependency on determinant set.
+```
+
+##### Example
+
+```scala
+Check(records).hasFunctionalDependency(Seq("artist.id"), Seq("artist.name", "artist.country")
+```
+
 def hasNumRows(expected: (Column) ⇒ Column): Check
 Check whether the table has exactly the given number of rows.
 def hasUniqueKey(columnName: String, columnNames: String*): Check

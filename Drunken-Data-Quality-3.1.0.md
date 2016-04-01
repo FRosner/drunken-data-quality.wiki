@@ -29,6 +29,7 @@ A check contains a set of constraints for one data frame. Each constraint checks
 * [Running and Reporting](#running-and-reporting)
   * [Console Reporter](#console-reporter)
   * [Markdown Reporter](#markdown-reporter)
+  * [Zeppelin Reporter](#zeppelin-reporter)
   * [Log4j Reporter](#log4j-reporter)
 
 ## Checks

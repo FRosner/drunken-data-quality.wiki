@@ -166,39 +166,37 @@ Check(transactions).isConveritbleTo("amount", DoubleType)
 ```
 ### Table Constraints
 
-#### 
+#### Number of Rows
 
-##### Signature
-
-```scala
-
-```
-
-##### Example
-
-```scala
-
-```
-
-def hasNumRows(expected: (Column) -> Column): Check
 Check whether the table has exactly the given number of rows.
 
-#### 
-
 ##### Signature
 
 ```scala
-
+def hasNumRows(expected: (Column) -> Column): Check
 ```
 
 ##### Example
 
 ```scala
-
+Check(clicks).hasNumRows(_ > 10)
 ```
 
-def hasUniqueKey(columnName: String, columnNames: String*): Check
+#### Unique Key
+
 Check whether the given columns are a unique key for this table.
+
+##### Signature
+
+```scala
+def hasUniqueKey(columnName: String, columnNames: String*): Check
+```
+
+##### Example
+
+```scala
+Check(connections).hasUniqueKey("time", "thread")
+```
 
 ### Relationship Constraints
 

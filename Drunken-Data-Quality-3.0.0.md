@@ -4,6 +4,31 @@ The core concepts in DDQ are *checks*, *constraints*, *reporters* and the *runne
 
 A check contains a set of constraints for one data frame. Each constraint checks a specific property related to data quality on this data frame. By passing a set of checks to a runner, it executes them and hands them over to a set of reporters.
 
+## Table of Contents
+
+* [Checks](#checks)
+* [Constraints](#constraints)
+  * [Column Constraints](#column-constraints)
+    * [Generic](#generic)
+    * [Generic Conditional](#generic-conditional)
+    * [Null](#null)
+    * [Non\-Null](#non-null)
+    * [Regex](#regex)
+    * [Value Set](#value-set)
+    * [Date Format](#date-format)
+    * [Type Conversion](#type-conversion)
+  * [Table Constraints](#table-constraints)
+    * [Number of Rows](#number-of-rows)
+    * [Unique Key](#unique-key)
+  * [Relationship Constraints](#relationship-constraints)
+    * [Foreign Key](#foreign-key)
+    * [Joinability](#joinability)
+    * [Functional Dependency](#functional-dependency)
+* [Running and Reporting](#running-and-reporting)
+  * [Console Reporter](#console-reporter)
+  * [Markdown Reporter](#markdown-reporter)
+  * [Log4j Reporter](#log4j-reporter)
+
 ## Checks
 
 To create a check, it is sufficient to specify the data frame you would like to work with.

@@ -35,13 +35,39 @@ A check offers multiple constraints to verify. You can add them using a fluent i
 
 ### Column Constraints
 
-def satisfies(constraint: Column): Check
-Check whether the given constraint is satisfied.
-def satisfies(constraint: String): Check
-Check whether the given constraint is satisfied.
+#### Generic
 
+Check whether the given constraint is satisfied. You may provide a constraint as a SQL string or a `Column` instance.
+
+##### Signature
+
+```scala
+def satisfies(constraint: String): Check
+def satisfies(constraint: Column): Check
+```
+
+##### Example
+
+```scala
+Check(customers).satisfies("age > 0")
+Check(customers).satisfies(customers("age") > 0)
+```
+
+#### Generic Conditional
+
+Check whether the given conditional constraint is satisfied. Be aware that it might cause problems with null values, as `A -> B` gets translated to `!A || B` and comparing `null` to anything will always yield `false`.
+
+##### Signature
+
+```scala
 def satisfies(conditional: (Column, Column)): Check
-Check whether the given conditional constraint is satisfied.
+```
+
+##### Example
+
+```scala
+Check(customers).satisfies(customers("age") > 50 -> customers("seniority") === "high")
+```
 
 def isAlwaysNull(columnName: String): Check
 Check whether the column with the given name contains only null values.

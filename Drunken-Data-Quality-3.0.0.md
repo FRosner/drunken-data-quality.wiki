@@ -69,8 +69,22 @@ def satisfies(conditional: (Column, Column)): Check
 Check(customers).satisfies(customers("age") > 50 -> customers("seniority") === "high")
 ```
 
-def isAlwaysNull(columnName: String): Check
+#### Null
+
 Check whether the column with the given name contains only null values.
+
+##### Signature
+
+```scala
+def isAlwaysNull(columnName: String): Check
+```
+
+##### Example
+
+```scala
+Check(customers).isAlwaysNull("complaint")
+```
+
 
 def isNeverNull(columnName: String): Check
 Check whether the column with the given name contains no null values.

@@ -85,26 +85,117 @@ def isAlwaysNull(columnName: String): Check
 Check(customers).isAlwaysNull("complaint")
 ```
 
+#### Non-Null
 
-def isNeverNull(columnName: String): Check
 Check whether the column with the given name contains no null values.
 
-def isAnyOf(columnName: String, allowed: Set[Any]): Check
-Check whether the column with the given name is always any of the specified values.
+##### Signature
 
-def isConvertibleTo(columnName: String, targetType: DataType): Check
-Check whether the column with the given name can be converted to the given type.
+```scala
+def isNeverNull(columnName: String): Check
+```
 
-def isFormattedAsDate(columnName: String, dateFormat: SimpleDateFormat): Check
-Check whether the column with the given name can be converted to a date using the specified date format.
+##### Example
 
-def isMatchingRegex(columnName: String, regex: String): Check
+```scala
+Check(customers).isNeverNull("age")
+```
+
+#### Regex
+
 Check whether the column with the given name is always matching the specified regular expression.
 
+##### Signature
+
+```scala
+def isMatchingRegex(columnName: String, regex: String): Check
+```
+
+##### Example
+
+```scala
+Check("customers").isMatchingRegex("email", "^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,6}$")
+```
+
+#### Value Set
+
+Check whether the column with the given name is always any of the specified values.
+
+##### Signature
+
+```scala
+def isAnyOf(columnName: String, allowed: Set[Any]): Check
+```
+
+##### Example
+
+```scala
+Check(customers).isAnyOf("gender", Set("m", "f"))
+```
+
+#### Date Format
+
+Check whether the column with the given name can be converted to a date using the specified date format.
+
+##### Signature
+
+```scala
+def isFormattedAsDate(columnName: String, dateFormat: SimpleDateFormat): Check
+```
+
+##### Example
+
+```scala
+Check(contracts).isFormattedAsDate("signatureDate", new SimpleDateFormat("yyyy-MM-dd"))
+```
+
+#### Type Conversion
+
+Check whether the column with the given name can be converted to the given type.
+
+##### Signature
+
+```scala
+def isConvertibleTo(columnName: String, targetType: DataType): Check
+```
+
+##### Example
+
+```scala
+Check(transactions).isConveritbleTo("amount", DoubleType)
+```
 ### Table Constraints
 
-def hasNumRows(expected: (Column) ⇒ Column): Check
+#### 
+
+##### Signature
+
+```scala
+
+```
+
+##### Example
+
+```scala
+
+```
+
+def hasNumRows(expected: (Column) -> Column): Check
 Check whether the table has exactly the given number of rows.
+
+#### 
+
+##### Signature
+
+```scala
+
+```
+
+##### Example
+
+```scala
+
+```
 
 def hasUniqueKey(columnName: String, columnNames: String*): Check
 Check whether the given columns are a unique key for this table.

@@ -278,7 +278,7 @@ Check(records).hasFunctionalDependency(Seq("artist.id"), Seq("artist.name", "art
 
 ## Running and Reporting
 
-In order to run a set of constraints, just execute the `run` method on the check. You can pass a list of reporters as well. If no reporter is passed, it will report to the standard output stream using a console reporter.
+In order to run a set of constraints, just execute the `run` method on the check. You can pass a list of reporters as well. If no reporter is passed, it will report to the console output stream using a console reporter.
 
 ```scala
 def run(reporters: Reporter*): CheckResult

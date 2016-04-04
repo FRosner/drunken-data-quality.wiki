@@ -299,7 +299,9 @@ val result = Runner.run(Seq(check1, check2), Seq(reporter1, reporter2)
 The console reporter is a simple reporter meant for interactive usage (e.g. on the Spark shell). It prints checks and constraint results to the specified print stream, coloured by ANSI terminal markup.
 
 ```scala
-ConsoleReporter(stream: PrintStream)
+ConsoleReporter(
+  stream: PrintStream = Console.out
+)
 ```
 
 ### Markdown Reporter

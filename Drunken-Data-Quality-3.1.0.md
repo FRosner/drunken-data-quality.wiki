@@ -1,5 +1,3 @@
-![](https://openclipart.org/image/2400px/svg_to_png/231626/underconstruction.png)
-
 # Drunken Data Quality (DDQ)
 
 The core concepts in DDQ are *checks*, *constraints*, *reporters* and the *runner*. 

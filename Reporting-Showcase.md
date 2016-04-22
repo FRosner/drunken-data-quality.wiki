@@ -217,10 +217,8 @@ done | nc -lk 9999
 ]
 ```
 
-### Demo Video
+### Demo
+
+[Try it yourself](https://github.com/FRosner/ddq-demo-elk) or watch a video of an example dashboard:
 
 [![image](https://cloud.githubusercontent.com/assets/3427394/13442565/30598d06-dffd-11e5-9d47-b7ade9d77b43.png)](https://youtu.be/tMJawCyAim0)
-
-### Docker Compose
-
-[wip](https://github.com/FRosner/ddq-demo-elk)

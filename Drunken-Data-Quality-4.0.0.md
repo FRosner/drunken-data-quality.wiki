@@ -20,6 +20,7 @@ A check contains a set of constraints for one data frame. Each constraint checks
   * [Table Constraints](#table-constraints)
     * [Number of Rows](#number-of-rows)
     * [Unique Key](#unique-key)
+    * [Equality](#equality)
   * [Relationship Constraints](#relationship-constraints)
     * [Foreign Key](#foreign-key)
     * [Joinability](#joinability)
@@ -222,6 +223,22 @@ def hasUniqueKey(columnName: String, columnNames: String*): Check
 
 ```scala
 Check(connections).hasUniqueKey("time", "thread")
+```
+
+#### Equality
+
+Check whether the given data set is exactly equal to the checked one. The equality check is performed by first computing a distinct count on both data frames and then computing a pairwise set difference. If both differences yield an empty set, the data frames are equal.
+
+##### Signature
+
+```scala
+def isEqualTo(other: DataFrame): Check
+```
+
+##### Example
+
+```scala
+Check(oldTable).isEqualTo(newTable)
 ```
 
 ### Relationship Constraints

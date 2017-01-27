@@ -300,13 +300,13 @@ Check(records).hasFunctionalDependency(Seq("artist.id"), Seq("artist.name", "art
 
 Allows you to perform custom / arbitrary checks on your dataframe. You need to provide a name for your constraint and a function which transforms your dataframe into either a success message or a failure message. If your code throws an exception the constraint will be marked as errored.
 
-Note that you should not cache the dataframe here but rather enable it on the check level so other constraints on the same table also benefit from it.
+Note that you should not cache the dataframe here but rather enable caching on the check level so other constraints on the same table also benefit from it.
 
 ##### Signature
 
 ```scala
-type SuccessMsg = String // de.frosner.ddq.constraints.CustomConstraint.SuccessMsg
-type FailureMsg = String // de.frosner.ddq.constraints.CustomConstraint.FailureMsg 
+// type de.frosner.ddq.constraints.CustomConstraint.SuccessMsg = String
+// type de.frosner.ddq.constraints.CustomConstraint.FailureMsg = String
 
 def custom(name: String, fun: DataFrame => Either[FailureMsg, SuccessMsg]): Check
 ```

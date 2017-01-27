@@ -366,7 +366,7 @@ In case you want email notifications about your check results but do not want to
 
 - First, you have to configure the SMTP server to use and the recipient list. You are free to add multiple recipients (either directly or as carbon copies). 
 - Additionally you can customize the subject line with a prefix and the sender.
-- If your SMTP server requires authentication please specify username and password. Note that TLS encryption is currently not supported but please feel free to [create an issue](https://github.com/FRosner/drunken-data-quality/issues/new) and/or a pull request if you would like to have it configurable.
+- If your SMTP server requires authentication please specify username and password. Keep in mind that if your server does not support `STARTTLS` the credentials will be transmitted unencrypted.
 - You can also configure whether you want to receive reports only if something went wrong.
 - Also it allows you to accumulate reports before sending an email, which is useful when you have multiple tables to check and don't want to get spammed. For this, construct the reporter with the flag set to `true` and use it as any other reporter. When you are done running all your checks, execute the `sendAccumulatedReport(accumulatedCheckName: Option[String])` method. You can specify a name to call your "check suite" which will be used in the email subject.
 

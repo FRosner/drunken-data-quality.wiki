@@ -384,3 +384,16 @@ EmailReporter(
   accumulatedReport: Boolean = false
 )
 ```
+
+#### Example
+
+```scala
+val reporter = EmailReporter(
+  smtpServer = "localhost",
+  to = Set("CDO@yourcompany.com"),
+  smtpPort = 23456,
+  accumulatedReport = true
+)
+Runner.run(Seq(check1, check2), Seq(reporter))
+reporter.sendAccumulatedReport(Some("Data Warehouse"))
+```

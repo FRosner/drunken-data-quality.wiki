@@ -378,8 +378,7 @@ EmailReporter(
   subjectPrefix: String = "Data Quality Report: ",
   smtpPort: Int = 25,
   from: String = "mail@ddq.io",
-  username: Option[String] = None,
-  password: Option[String] = None,
+  usernameAndPassword: Option[(String, String)] = None,
   reportOnlyOnFailure: Boolean = false,
   accumulatedReport: Boolean = false
 )

@@ -339,7 +339,7 @@ val check1: Check = ???
 val check2: Check = ???
 val reporter1: Reporter = ???
 val reporter2: Reporter = ???
-val result = Runner.run(Seq(check1, check2), Seq(reporter1, reporter2)
+val result = Runner.run(Seq(check1, check2), Seq(reporter1, reporter2))
 ```
 
 ### Console Reporter

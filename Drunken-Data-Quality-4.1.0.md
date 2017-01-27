@@ -298,6 +298,32 @@ Check(records).hasFunctionalDependency(Seq("artist.id"), Seq("artist.name", "art
 
 #### Custom DataFrame Constraints
 
+Allows you to perform custom / arbitrary checks on your dataframe. You need to provide a name for your constraint and a function which transforms your dataframe into either a success message or a failure message. If your code throws an exception the constraint will be marked as errored.
+
+Note that you should not cache the dataframe here but rather enable it on the check level so other constraints on the same table also benefit from it.
+
+##### Signature
+
+```scala
+type SuccessMsg = String // de.frosner.ddq.constraints.CustomConstraint.SuccessMsg
+type FailureMsg = String // de.frosner.ddq.constraints.CustomConstraint.FailureMsg 
+
+def custom(name: String, fun: DataFrame => Either[FailureMsg, SuccessMsg]): Check
+```
+
+##### Example
+
+```scala
+Check(df).custom(
+  "number of columns = 100",
+  { df => 
+    val numColumns = df.columns.length
+    val message = s"There are $numColumns columns."
+    if (numColumns == 100) Right(message) else Left(message) 
+  }
+)
+```
+
 ## Running and Reporting
 
 In order to run a set of constraints, just execute the `run` method on the check. You can pass a list of reporters as well. If no reporter is passed, it will report to the console output stream using a console reporter.

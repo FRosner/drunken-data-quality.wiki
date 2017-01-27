@@ -25,6 +25,8 @@ A check contains a set of constraints for one data frame. Each constraint checks
     * [Foreign Key](#foreign-key)
     * [Joinability](#joinability)
     * [Functional Dependency](#functional-dependency)
+  * [Custom Constraints](#custom-constraints)
+    * [Custom DataFrame Constraints](#custom-dataframe-constraints)
 * [Running and Reporting](#running-and-reporting)
   * [Console Reporter](#console-reporter)
   * [Markdown Reporter](#markdown-reporter)
@@ -291,6 +293,10 @@ def hasFunctionalDependency(determinantSet: Seq[String], dependentSet: Seq[Strin
 ```scala
 Check(records).hasFunctionalDependency(Seq("artist.id"), Seq("artist.name", "artist.country"))
 ```
+
+### Custom Constraints
+
+#### Custom DataFrame Constraints
 
 ## Running and Reporting
 

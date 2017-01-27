@@ -30,6 +30,7 @@ A check contains a set of constraints for one data frame. Each constraint checks
   * [Markdown Reporter](#markdown-reporter)
   * [Zeppelin Reporter](#zeppelin-reporter)
   * [Log4j Reporter](#log4j-reporter)
+  * [Email Reporter](#email-reporter)
 
 ## Checks
 
@@ -358,3 +359,28 @@ Log4jReporter(
 ```
 
 If you want to collect, parse, evaluate and visualize the results, the ELK stack might be a good fit. Please refer to the [reporting showcase](https://github.com/FRosner/drunken-data-quality/wiki/Reporting-Showcase) for an example setup.
+
+### Email Reporter
+
+In case you want email notifications about your check results but do not want to use a complex pipeline involving Kibana + Watcher or Grafana, the email reporter is a convenient way to do that. It requires a bit more configuration than the other reporters.
+
+- First, you have to configure the SMTP server to use and the recipient list. You are free to add multiple recipients (either directly or as carbon copies). 
+- Additionally you can customize the subject line with a prefix and the sender.
+- If your SMTP server requires authentication please specify username and password. Note that TLS encryption is currently not supported but please feel free to [create an issue](https://github.com/FRosner/drunken-data-quality/issues/new) and/or a pull request if you would like to have it configurable.
+- You can also configure whether you want to receive reports only if something went wrong.
+- Also it allows you to accumulate reports before sending an email, which is useful when you have multiple tables to check and don't want to get spammed. For this, construct the reporter with the flag set to `true` and use it as any other reporter. When you are done running all your checks, execute the `sendAccumulatedReport(accumulatedCheckName: Option[String])` method. You can specify a name to call your "check suite" which will be used in the email subject.
+
+```scala
+EmailReporter(
+  smtpServer: String,
+  to: Set[String],
+  cc: Set[String] = Set.empty,
+  subjectPrefix: String = "Data Quality Report: ",
+  smtpPort: Int = 25,
+  from: String = "mail@ddq.io",
+  username: Option[String] = None,
+  password: Option[String] = None,
+  reportOnlyOnFailure: Boolean = false,
+  accumulatedReport: Boolean = false
+)
+```

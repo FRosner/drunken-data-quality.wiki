@@ -302,6 +302,8 @@ Allows you to perform custom / arbitrary checks on your dataframe. You need to p
 
 Note that you should not cache the dataframe here but rather enable caching on the check level so other constraints on the same table also benefit from it.
 
+Custom constraints are only available in Scala.
+
 ##### Signature
 
 ```scala

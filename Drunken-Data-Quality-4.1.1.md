@@ -198,12 +198,22 @@ Check(transactions).isConveritbleTo("amount", DoubleType)
 
 #### Number of Rows
 
-Check whether the table has exactly the given number of rows.
+Check whether the table has exactly the given number of rows. Due to technical reasons the Python API is less flexible and only supports three predefined checks.
 
 ##### Signature
 
+**Scala**
+
 ```scala
 def hasNumRows(expected: (Column) -> Column): Check
+```
+
+**Python**
+
+```python
+def hasNumRowsEqualTo(expected)
+def hasNumRowsGreaterThan(expected)
+def hasNumRowsLessThan(expected)
 ```
 
 ##### Example
